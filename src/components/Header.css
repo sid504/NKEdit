@@ -1,0 +1,114 @@
+.header-container {
+  height: 30px;
+  /* Standard menu bar height */
+  width: 100%;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  box-sizing: border-box;
+  z-index: 50;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}
+
+.menu-bar {
+  display: flex;
+  gap: 0;
+}
+
+.menu-item {
+  padding: 0 10px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #333;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workspace-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.workspace-tab {
+  padding: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.workspace-tab:hover {
+  background-color: #333;
+  color: var(--text-primary);
+}
+
+.workspace-tab.active {
+  color: var(--accent-primary);
+  background-color: #333;
+}
+
+.workspace-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s;
+  pointer-events: none;
+  z-index: 100;
+  margin-top: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 1px solid #444;
+}
+
+.workspace-tab:hover .workspace-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

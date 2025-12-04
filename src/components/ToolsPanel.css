@@ -1,0 +1,63 @@
+.tools-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    height: 100%;
+    width: 100%;
+    background-color: #1e1e1e;
+}
+
+.tools-header {
+    font-size: 9px;
+    color: #888;
+    font-weight: 600;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #333;
+    text-align: center;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    width: 100%;
+}
+
+.tool-button {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #aaa;
+    transition: all 0.15s;
+    padding: 4px;
+}
+
+.tool-button:hover {
+    background-color: #3a3a3a;
+    border-color: #555;
+    color: #fff;
+}
+
+.tool-button.active {
+    background-color: #4a90e2;
+    border-color: #5a9ff2;
+    color: white;
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.3);
+}
+
+.tool-key {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    font-size: 7px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 0px 2px;
+    border-radius: 1px;
+    pointer-events: none;
+}

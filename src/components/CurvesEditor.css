@@ -1,0 +1,144 @@
+.curves-editor {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+}
+
+/* Channel Selector */
+.curve-channels {
+    display: flex;
+    gap: 4px;
+    background: #1f1f1f;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.channel-btn {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #888;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.channel-btn:hover {
+    background: #252525;
+    color: #fff;
+}
+
+.channel-btn.active {
+    color: #fff;
+    background: #2a2a2a;
+}
+
+/* Canvas Container */
+.curve-canvas-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    background: #1a1a1a;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.curve-canvas {
+    display: block;
+    cursor: crosshair;
+}
+
+/* Controls */
+.curve-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.curve-control-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    color: #ccc;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.curve-control-btn:hover:not(:disabled) {
+    background: #333;
+    color: #fff;
+    border-color: #444;
+}
+
+.curve-control-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.curve-control-btn svg {
+    color: #14b8a6;
+}
+
+/* Presets */
+.curve-presets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.presets-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+}
+
+.preset-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.preset-btn-small {
+    padding: 6px 12px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.preset-btn-small:hover {
+    background: #2a2a2a;
+    color: #fff;
+    border-color: #14b8a6;
+}
+
+/* Instructions */
+.curve-instructions {
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+    padding: 8px;
+    background: #1f1f1f;
+    border-radius: 4px;
+}

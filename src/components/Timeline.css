@@ -1,0 +1,517 @@
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-panel);
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  flex: 1;
+  min-height: 0;
+}
+
+.timeline-toolbar {
+  height: 32px;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid #181818;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.zoom-btn {
+  width: 24px;
+  height: 20px;
+  background-color: #333;
+  border: 1px solid #555;
+  border-radius: 3px;
+  color: #aaa;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.zoom-btn:hover {
+  background-color: #444;
+  border-color: #666;
+  color: white;
+}
+
+.zoom-btn:active {
+  background-color: #222;
+}
+
+.timeline-content {
+  display: flex;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  position: relative;
+}
+
+/* Track Headers (Left Side) */
+.track-headers {
+  width: 260px;
+  /* Wider for patching columns */
+  background-color: #1e1e1e;
+  border-right: 1px solid #181818;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 50;
+  /* Ensure headers are above clips */
+  position: relative;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Target the spacer div for sticky behavior */
+.track-headers>div:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--bg-panel);
+}
+
+.track-header {
+  height: 50px;
+  border-bottom: 1px solid #181818;
+  display: flex;
+  align-items: stretch;
+  background-color: #232323;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.track-header.audio {
+  height: 40px;
+}
+
+/* Source Patching Columns */
+.track-patch-col {
+  width: 30px;
+  border-right: 1px solid #181818;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a1a;
+}
+
+.patch-btn {
+  width: 20px;
+  height: 16px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.patch-btn.active {
+  background-color: #3ea6ff;
+  color: white;
+  box-shadow: 0 0 2px rgba(62, 166, 255, 0.5);
+}
+
+.patch-btn.target {
+  color: #3ea6ff;
+  border: 1px solid #3ea6ff;
+}
+
+.patch-btn.target.active {
+  background-color: #3ea6ff;
+  color: white;
+}
+
+
+/* Track Controls Area */
+.track-controls-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8px;
+  gap: 2px;
+}
+
+.track-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.track-visibility-toggle {
+  color: #999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.track-visibility-toggle:hover {
+  color: white;
+}
+
+.track-label {
+  font-size: 11px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.track-buttons-row {
+  display: flex;
+  gap: 4px;
+}
+
+.track-btn {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 1px solid #444;
+  border-radius: 2px;
+  color: #999;
+  font-size: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.track-btn.active {
+  color: #3ea6ff;
+  border-color: #3ea6ff;
+}
+
+.track-btn.lock.active {
+  background-color: transparent;
+  color: #3ea6ff;
+}
+
+.track-btn.solo {
+  color: #fbc02d;
+  border-color: #fbc02d;
+}
+
+.track-btn.solo:hover {
+  background-color: #fbc02d;
+  color: black;
+}
+
+/* Tracks Area (Right Side) */
+.tracks-area {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+  background-color: #181818;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.time-ruler {
+  height: 28px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid #333;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  overflow: visible;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ruler-ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+
+.ruler-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background-color: #555;
+}
+
+.ruler-tick.major {
+  height: 14px;
+  background-color: #999;
+  width: 1px;
+}
+
+.ruler-tick.medium {
+  height: 10px;
+  background-color: #777;
+  width: 1px;
+}
+
+.ruler-tick.minor {
+  height: 6px;
+  background-color: #555;
+  width: 1px;
+}
+
+.ruler-label {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #aaa;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 10;
+  line-height: 1;
+}
+
+.tracks-container {
+  position: relative;
+  flex: 1;
+  min-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline-track {
+  height: 50px;
+  border-bottom: 1px solid #222;
+  position: relative;
+  background-color: #181818;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline-track.audio {
+  height: 40px;
+}
+
+/* Selected Gap Highlight */
+.selected-gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Playhead */
+.playhead-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.playhead-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background-color: #3ea6ff;
+  pointer-events: none;
+}
+
+.playhead-handle {
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 16px;
+  height: 28px;
+  background-color: transparent;
+  cursor: ew-resize;
+  z-index: 41;
+  pointer-events: auto;
+}
+
+.playhead-handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid #3ea6ff;
+}
+
+/* Clips */
+.timeline-clip {
+  position: absolute;
+  height: 90%;
+  top: 5%;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+  border: none;
+}
+
+.timeline-clip:active {
+  cursor: grabbing;
+  z-index: 20;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.timeline-clip.razor-cursor {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><text y="15" font-size="16">✂️</text></svg>') 10 10, auto;
+}
+
+.timeline-clip.video {
+  background-color: #9c27b0;
+  /* Purple base */
+  background: linear-gradient(to bottom, #ba68c8 0%, #9c27b0 100%);
+}
+
+.timeline-clip.audio {
+  background-color: #00897b;
+  /* Teal base */
+  background: linear-gradient(to bottom, #26a69a 0%, #00897b 100%);
+}
+
+.timeline-clip.selected {
+  outline: 2px solid white;
+  z-index: 10;
+}
+
+.clip-header {
+  padding: 2px 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.clip-waveform {
+  flex: 1;
+  background: repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 1px,
+      transparent 4px);
+  opacity: 0.6;
+}
+
+.clip-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  cursor: ew-resize;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.clip-resize-handle:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.clip-resize-handle.left {
+  left: 0;
+  border-left: 2px solid white;
+}
+
+.clip-resize-handle.right {
+  right: 0;
+  border-right: 2px solid white;
+}
+
+/* Context Menu */
+.context-menu {
+  position: fixed;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  min-width: 150px;
+  padding: 4px 0;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.context-menu-item:hover {
+  background-color: var(--accent-primary);
+}
+
+.context-menu-divider {
+  height: 1px;
+  background-color: #444;
+  margin: 4px 0;
+}
+
+/* Snap Lines / Grid */
+.snap-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.resize-tooltip {
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: white;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.resize-time {
+  color: #ccc;
+}
+
+.resize-duration {
+  color: var(--accent-primary);
+  font-weight: 600;
+}

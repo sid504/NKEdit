@@ -1,0 +1,84 @@
+.resizable-layout-container {
+    height: 100%;
+    width: 100%;
+    background-color: #121212;
+    overflow: hidden;
+}
+
+.main-vertical-group {
+    height: 100%;
+    width: 100%;
+}
+
+.panel-wrapper {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    background-color: #1a1a1a;
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+}
+
+.tools-wrapper {
+    background-color: #1e1e1e;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Resize Handles */
+.resize-handle-horizontal {
+    height: 2px;
+    background-color: #000;
+    cursor: row-resize;
+    transition: background-color 0.2s;
+    z-index: 100;
+}
+
+.resize-handle-horizontal:hover,
+.resize-handle-horizontal:active {
+    background-color: #4a90e2;
+    height: 4px;
+    margin-top: -1px;
+    margin-bottom: -1px;
+}
+
+.resize-handle-vertical {
+    width: 2px;
+    background-color: #000;
+    cursor: col-resize;
+    transition: background-color 0.2s;
+    z-index: 100;
+}
+
+.resize-handle-vertical:hover,
+.resize-handle-vertical:active {
+    background-color: #4a90e2;
+    width: 4px;
+    margin-left: -1px;
+    margin-right: -1px;
+}
+
+/* Ensure panels fill space */
+.panel-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Tools specific overrides */
+.tools-panel-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #1e1e1e;
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+    overflow-y: auto;
+    padding: 4px;
+}

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Testing
+coverage
+
+# Production
+build
+dist
+release
+out
+
+# Misc
+.DS_Store
+.env
+.npmrc
+*.log
+
+# IDEs
+.vscode
+.idea
+
+# System Files
+Thumbs.db

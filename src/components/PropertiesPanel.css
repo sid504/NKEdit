@@ -1,0 +1,84 @@
+.properties-panel {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    width: 280px;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    color: #ddd;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.properties-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #252525;
+    border-bottom: 1px solid #333;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.properties-header button {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+}
+
+.properties-header button:hover {
+    color: white;
+}
+
+.properties-content {
+    padding: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.property-group {
+    margin-bottom: 16px;
+}
+
+.property-group label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.property-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.property-row span {
+    width: 70px;
+    color: #ccc;
+}
+
+.property-row input {
+    background-color: #333;
+    border: 1px solid #444;
+    color: white;
+    padding: 4px;
+    border-radius: 2px;
+    width: 60px;
+    margin-right: 6px;
+    font-size: 11px;
+}
+
+.property-row input:focus {
+    border-color: #3ea6ff;
+    outline: none;
+}
