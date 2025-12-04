@@ -15,7 +15,6 @@ out
 # Misc
 .DS_Store
 .env
-.npmrc
 *.log
 
 # IDEs
